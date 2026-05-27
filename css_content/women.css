@@ -1,0 +1,139 @@
+div{
+  display: block;
+}
+/* Div đầu */
+.trending{
+  margin-top: 40px;
+}
+.trending h2 {
+  margin-bottom: 10px;
+  font-size: 30px;
+  margin: 0 40px;
+}
+.grid-container {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 cột bằng nhau */
+  
+  gap: 0; /* bỏ khoảng cách */
+  width: 100%; /* full chiều ngang */
+  z-index: 1;
+  object-fit: cover;
+  
+}
+.grid-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ảnh lấp đầy ô */
+  display: block;
+}
+.content-on-pictures p, .content-on-pictures h3 {
+  font-size: 2vw; /* chữ co giãn theo chiều rộng màn hình */
+  color: white;
+}
+.shop-button {
+  display: inline-block;
+  padding: 10px 30px; /* khoảng cách trong nút */
+  background-color: white; /* nền trắng */
+  color: black; /* chữ đen */
+  border: 2px solid white;
+  border-radius: 50px; /* bo tròn oval */
+  font-size: 1.5vw;
+  font-weight: bold;
+  text-decoration: none; /* bỏ gạch chân */
+  text-align: center;
+  cursor: pointer; /* hiện bàn tay khi hover */
+  transition: all 0.3s ease; /* hiệu ứng hover */
+}
+.shop-button a{
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  background-color: transparent; /*thay đổi nền khi hover theo thẻ cha */
+}
+.shop-button:hover {
+  background-color: #cacacb; /* nền đen khi hover */
+  color: white; /* chữ trắng khi hover */
+}
+
+/* Div sau */
+.shop-by-color{
+  margin-top: 40px;
+}
+.shop-by-color h2{
+  margin-bottom: 10px;
+  font-size: 30px;
+  margin: 0 40px;
+}
+.shop-by-sport{
+  margin-top: 40px;
+}
+.shop-by-sport h2{
+  margin-bottom: 10px;
+  margin: 0 40px;
+}
+.first-slider-of-women {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  scroll-snap-type: x mandatory;
+  padding: 10px;
+  gap: 20px;
+}
+
+.types-of-first-slider-of-women {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  width: 400px; /* hoặc điều chỉnh theo ý */
+  gap: 5px
+}
+.types-of-first-slider-of-women a{
+  text-decoration: none;
+  font-size: 20px;
+}
+#img-scroll-of-women{
+  width: 400px;
+  height: 400px;
+}
+.content-on-pictures2{
+  color: black;
+}
+/* Slider 2 */
+.second-slider-of-women {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  scroll-snap-type: x mandatory;
+  padding: 10px;
+  gap: 20px;
+}
+
+.types-of-second-slider-of-women {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  width: 400px; /* hoặc điều chỉnh theo ý */
+}
+.types-of-second-slider-of-women a{
+  text-decoration: none;
+  font-size: 20px;
+}
+#img-scroll-of-women2{
+  width: 400px;
+  height: 400px;
+}
+.content-on-pictures22{
+  color: black;
+}
+.spotlight{
+  text-align: center;
+  font-weight: 800;
+  font-size: 40px;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+.text-under-spotlight p{
+  text-align: center;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 200px;
+}
