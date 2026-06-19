@@ -1,39 +1,35 @@
 <!doctype html>
-<html lang="vie">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nike.vn</title>
-    <link rel="stylesheet" href="css_content/decor.css" />
-    <link rel="stylesheet" href="css_header_footer/header.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <link rel="icon" href="img/logotronnike.png" />
-    <link rel="stylesheet" href="css_header_footer/anouncement_bar.css" />
-    <link rel="stylesheet" href="css_header_footer/banner.css" />
-    <link rel="stylesheet" href="css_header_footer/footer.css" />
+    <title>Giỏ hàng</title>
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/anouncement_bar.css" />
+    <link rel="stylesheet" href="./cart.css" />
   </head>
   <body>
     <!-- 1. Top Header -->
     <header class="top-header">
       <div class="jordan-logo">
-        <img src="img/JORDAN-removebg-preview.png" alt="" />
+        <img src="../img/JORDAN-removebg-preview.png" alt="" />
       </div>
       <div class="top-nav-links">
         <a href="#">Find a Store</a>
         <span>|</span>
         <a href="#">Help</a>
         <span>|</span>
-        <a href="#">Join Us</a>
+        <a href="../SignIn_SignUp/signup.html">Join Us</a>
         <span>|</span>
-        <a href="./SignIn_SignUp/signin.html">Sign In</a>
+        <a href="../SignIn_SignUp/signin.html">Sign In</a>
       </div>
     </header>
 
     <!-- 2. Main Header -->
     <header class="main-header">
       <!-- Logo -->
-      <a href="#" class="nike-logo">
-        <img src="img/logo.png" alt="" />
+      <a href="../index.html" class="nike-logo">
+        <img src="../img/logo.png" alt="" />
       </a>
 
       <!-- Main Nav -->
@@ -100,7 +96,7 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="men-type.html">Men</a>
+          <a href="men.html">Men</a>
           <div class="mega-menu">
             <div class="mega-column">
               <h4>Featured</h4>
@@ -168,7 +164,7 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="women-type.html">Women</a>
+          <a href="./women.html">Women</a>
           <div class="mega-menu">
             <div class="mega-column">
               <h4>Featured</h4>
@@ -239,7 +235,7 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="kids-type.html">Kids</a>
+          <a href="kids.html">Kids</a>
           <div class="mega-menu">
             <div class="mega-column">
               <h4>Featured</h4>
@@ -305,7 +301,7 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="sale-type.html">Sales</a>
+          <a href="sale.html">Sales</a>
           <div class="mega-menu">
             <div class="mega-column">
               <h4>Sale & Offers</h4>
@@ -363,36 +359,56 @@
         <i class="fa-solid fa-bag-shopping icon-btn"></i>
       </div>
     </header>
-
-    <!-- 3. Announcement Bar -->
-    <div class="announcement-bar">
-      <p>Free Standard Delivery & 30-Day Free Returns</p>
-      <a href="#">Join Now View Details</a>
+    <div class="announcement-bar" style="display: flex; justify-content: center; align-items: center; gap: 20px">
+      <p style="font-weight: 400">FREE DELIVERY</p>
+      <h5>Applies to orders of 5.000.000₫ or more.</h5>
     </div>
 
-    <!-- 4. Banner Slide-show -->
-    <div class="slider-container">
-      <!-- Slide 1: Video -->
-      <div class="slide active">
-        <!-- Thay source video thật của bạn vào đây -->
-        <video class="slide-bg" autoplay muted loop playsinline>
-          <source src="img/videonike.mp4" type="video/mp4" />
-        </video>
-        <div class="slide-content">
-          <h1>
-            NIKE AIR MAX 95 X LEGO © <br />
-            COLLECTION
-          </h1>
-          <p>
-            It's big air, big ideas with this collision of NIKE innovation and LEGO <br />
-            creativity
-          </p>
-          <a href="#" class="btn-white">Explore</a>
+    <!-- Cart Section -->
+    <div class="cart-container">
+      <h1 class="cart-title">Your Cart</h1>
+
+      <div class="cart-content">
+        <div class="cart-items">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cart-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">0₫</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="shipping">Free</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (10%)</span>
+            <span id="tax">0₫</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="total">0₫</span>
+          </div>
+          <button class="checkout-btn">Proceed to Checkout</button>
+          <a href="../index.html" class="continue-shopping">Continue Shopping</a>
         </div>
       </div>
     </div>
-    <hr style="height: 1px" />
-    <!-- 4. Footer -->
+    <hr style="height: 1px; color: black" />
+    <!-- Footer -->
     <footer>
       <div class="footer-col">
         <h4>Resources</h4>
@@ -408,7 +424,7 @@
         <h4>Help</h4>
         <ul>
           <li>Get Help</li>
-          <li>Older Status</li>
+          <li>Order Status</li>
           <li>Delivery</li>
           <li>Returns</li>
           <li>Payment Options</li>
@@ -424,7 +440,6 @@
           <li>Investors</li>
           <li>Sustainability</li>
           <li>Impact</li>
-          <li>Report a Concern</li>
         </ul>
       </div>
       <div class="footer-col" style="text-align: right">
@@ -435,5 +450,6 @@
         </div>
       </div>
     </footer>
+    <script src="./cart-items.js"></script>
   </body>
 </html>

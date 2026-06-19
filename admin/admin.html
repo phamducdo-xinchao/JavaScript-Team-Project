@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nike Admin — Quản lý đơn hàng</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="swoosh">NIKE ADMIN</div>
+        <div class="tag">Dashboard · v2.1</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Tổng quan</div>
+        <a class="nav-item" href="#" onclick="switchPage('dashboard')">
+          <i class="fa-solid fa-chart-line"></i> Dashboard
+        </a>
+        <div class="nav-section-title">Quản lý</div>
+        <a class="nav-item active" href="#" onclick="switchPage('orders')">
+          <i class="fa-solid fa-bag-shopping"></i> Đơn hàng
+          <span class="nav-badge" id="badge-orders">0</span>
+        </a>
+        <a class="nav-item" href="../Các page/sale-type.html">
+          <i class="fa-solid fa-box"></i> Sản phẩm
+        </a>
+        <a class="nav-item" href="#" onclick="switchPage('customers')">
+          <i class="fa-solid fa-users"></i> Khách hàng
+        </a>
+        <div class="nav-section-title">Hệ thống</div>
+        <a class="nav-item" href="#">
+          <i class="fa-solid fa-gear"></i> Cài đặt
+        </a>
+        <a
+          class="nav-item"
+          href="https://phamducdo-xinchao.github.io/JavaScript-Team-Project/"
+          target="_blank"
+        >
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Xem trang web
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="admin-avatar">A</div>
+        <div class="admin-info">
+          <div class="name">Admin</div>
+          <div class="role">Quản trị viên</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div>
+          <span class="topbar-title">Đơn hàng</span>
+          <span class="topbar-breadcrumb">/ Quản lý đơn hàng</span>
+        </div>
+        <div class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Tìm theo tên, mã đơn..."
+            oninput="handleSearch()"
+          />
+        </div>
+        <div class="topbar-actions">
+          <div class="icon-btn" onclick="showNotif()" title="Thông báo">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notif-dot" id="notif-dot"></span>
+          </div>
+          <div class="icon-btn" onclick="exportCSV()" title="Xuất CSV">
+            <i class="fa-solid fa-download"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <!-- KPI -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon red">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <div>
+              <div class="kpi-label">Tổng đơn hàng</div>
+              <div class="kpi-value" id="kpi-total">0</div>
+              <div class="kpi-sub">
+                <span class="kpi-trend">↑ cập nhật thực</span>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon yellow"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <div class="kpi-label">Chờ xử lý</div>
+              <div class="kpi-value" id="kpi-pending">0</div>
+              <div class="kpi-sub">Cần xác nhận</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon green"><i class="fa-solid fa-truck"></i></div>
+            <div>
+              <div class="kpi-label">Đang giao</div>
+              <div class="kpi-value" id="kpi-shipping">0</div>
+              <div class="kpi-sub">Đơn vận chuyển</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon blue">
+              <i class="fa-solid fa-circle-dollar-to-slot"></i>
+            </div>
+            <div>
+              <div class="kpi-label">Doanh thu</div>
+              <div class="kpi-value" id="kpi-revenue">0đ</div>
+              <div class="kpi-sub">Đã giao thành công</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="section-header">
+          <div class="section-title">
+            Đơn hàng <span id="order-count-label"></span>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-tab active" onclick="filterStatus('all', this)">
+            Tất cả
+          </button>
+          <button class="filter-tab" onclick="filterStatus('pending', this)">
+            Chờ xử lý
+          </button>
+          <button class="filter-tab" onclick="filterStatus('confirmed', this)">
+            Đã xác nhận
+          </button>
+          <button class="filter-tab" onclick="filterStatus('shipping', this)">
+            Đang giao
+          </button>
+          <button class="filter-tab" onclick="filterStatus('delivered', this)">
+            Đã giao
+          </button>
+          <button class="filter-tab" onclick="filterStatus('cancelled', this)">
+            Đã huỷ
+          </button>
+          <select class="filter-select" onchange="filterSort(this.value)">
+            <option value="newest">Mới nhất trước</option>
+            <option value="oldest">Cũ nhất trước</option>
+            <option value="price-high">Giá cao nhất</option>
+            <option value="price-low">Giá thấp nhất</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã đơn <span class="sort-icon">↕</span></th>
+                <th>Sản phẩm</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt <span class="sort-icon">↕</span></th>
+                <th>Tổng tiền <span class="sort-icon">↕</span></th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" style="display: none">
+            <i class="fa-solid fa-box-open"></i>
+            <p>Không có đơn hàng nào</p>
+          </div>
+          <div class="pagination">
+            <div class="page-info" id="page-info">
+              Hiển thị 0 – 0 của 0 đơn hàng
+            </div>
+            <div class="page-btns" id="page-btns"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ── MODAL ── -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" id="modal">
+        <div class="modal-header">
+          <div class="modal-title" id="modal-title">Chi tiết đơn hàng</div>
+          <div class="modal-close" onclick="closeModalDirect()">
+            <i class="fa-solid fa-xmark"></i>
+          </div>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModalDirect()">
+            Đóng
+          </button>
+          <button
+            class="btn btn-primary"
+            id="modal-save"
+            onclick="saveStatus()"
+          >
+            Lưu thay đổi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-area" id="toast-area"></div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

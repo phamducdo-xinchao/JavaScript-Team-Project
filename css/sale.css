@@ -1,0 +1,132 @@
+main {
+  padding-top: 120px;
+}
+/* Thanh slider */
+.left-slider {
+  position: sticky; /* cố định bên trái màn hình */
+  top: 0;
+  left: 0;
+  width: 180px; /* chiều rộng sidebar */
+  height: 100%; /* chiếm toàn bộ chiều cao màn hình */
+  background-color: #fff; /* nền trắng */
+  border-right: 1px solid #ddd;
+  padding: 15px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.left-slider li {
+  list-style: none;
+}
+.left-slider li :hover {
+  cursor: pointer;
+}
+.left-slider li a {
+  text-decoration: none;
+  color: black;
+  display: block;
+  padding: 8px 12px;
+}
+/* Cách menu của elements trong slider, ĐỂ TẠM CSS, SẼ BỔ SUNG JS SAU */
+.menu-of-list-slider .show {
+  display: block;
+}
+.menu-toggle:hover + .menu-of-list-slider {
+  display: block;
+}
+.menu-of-list-slider {
+  display: none; /* Ẩn mặc định */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.group-menu:hover .menu-of-list-slider {
+  display: block; /* submenu vẫn hiện khi di chuột vào chính nó */
+}
+
+/* Khoảng cách các items trong slider */
+.left-slider .menu {
+  margin: 4px;
+}
+.left-slider .menu-toggle {
+  margin: 12px;
+}
+/* Button */
+.menu-of-list-slider button {
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+}
+/* Layout: sidebar + product grid side by side */
+.list-products {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.list-items {
+  flex: 1;
+  min-width: 0;
+}
+
+.spotlight {
+  text-align: center;
+  font-weight: 800;
+  font-size: 40px;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+.text-under-spotlight p {
+  text-align: center;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 200px;
+}
+
+/* CSS cho list items */
+.big-div {
+  display: flex;
+  gap: 20px;
+  min-height: calc(100vh - 120px);
+}
+.shoes-items {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 100px;
+  margin-top: 10px;
+}
+.img-content img {
+  height: auto;
+  width: 100%;
+  max-width: 400px;
+}
+.img-content h3 {
+  font-weight: 540;
+}
+.img-content p {
+  color: gray;
+}
+
+/* Add to Bag button styling */
+.Tshirt,
+.shoes {
+  position: relative;
+}
+
+.add-to-bag-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: #000;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  z-index: 10;
+}
+
+.add-to-bag-btn:hover {
+  background-color: #333;
+}
